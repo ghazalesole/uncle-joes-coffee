@@ -1,0 +1,7 @@
+original_topic,both_match,gained_match,lost_match,neither_matches,unique_texts,unique_initial_matches,unique_revised_matches
+Cleanliness and comfort,10,0,0,1,11,10,10
+Drink quality,7,0,0,0,7,7,7
+Order accuracy,0,1,0,0,1,0,1
+Price and value,12,0,0,1,11,10,10
+Staff interactions,11,1,0,0,12,11,12
+Wait time,6,0,0,0,6,6,6

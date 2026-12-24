@@ -1,0 +1,2 @@
+check_interval_minutes,lookback_minutes,minimum_distinct_one_star,prior_observed_max
+15,60,2,1

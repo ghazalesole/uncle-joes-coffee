@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+.DS_Store
+Thumbs.db
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+private/
+raw/
+*.zip
+*.xlsx
+*.docx
+

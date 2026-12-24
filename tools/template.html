@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uncle Joe’s Coffee | Ghazale Soleimani</title>
+<meta name="description" content="A Google Cloud analytics project for a simulated 65-store chain. Explore a one-star review alert, the sales audit and daily forecasts.">
+<style>
+:root{--ink:#132f2b;--teal:#096256;--rust:#aa4221;--slate:#49615a;--line:#cbd8ce;--paper:#fffdf8;--mint:#e2f0ea;--cream:#f5ede0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f2efe7;color:var(--ink);font:17px/1.5 'DM Sans',Arial,sans-serif}h1,h2,h3,p,figure{margin:0}h1,h2,.big{font:400 1em/1.06 Fraunces,Georgia,serif;letter-spacing:-.04em;text-wrap:balance}h1{font-size:clamp(46px,6vw,77px)}h2{font-size:clamp(35px,4.2vw,56px)}h3{font-size:20px;line-height:1.25}p{max-width:76ch}b,strong{font-weight:700}button,a,input,select{font:inherit}button,select,summary{cursor:pointer}a{color:var(--teal);text-underline-offset:4px}a:hover{color:var(--rust)}:focus-visible{outline:3px solid #d8842d;outline-offset:4px}header,nav,.spread,.key,.head,.toggle,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:21px 0;font-size:15px;max-width:1100px;margin:0 auto;width:94%}header a{text-decoration:none;font-weight:bold}.brand{display:flex;align-items:center;gap:10px;color:var(--ink)}.brand svg{width:36px;height:36px}nav{gap:27px}nav a{color:var(--ink);font-weight:400}nav a:hover{text-decoration:underline}
+main{width:min(1100px,94%);margin:0 auto 34px}.sheet{background:var(--paper);padding:clamp(26px,5.5vw,70px);margin-bottom:24px;border-radius:18px;position:relative;box-shadow:0 2px 7px #26352809}
+.tag,.cap,.head,footer{font-size:12px;letter-spacing:.135em;line-height:1.25;text-transform:uppercase;font-weight:700;color:var(--teal)}.tag{color:var(--rust);margin-bottom:16px}.head{margin-bottom:34px;padding-bottom:13px;border-bottom:1px solid var(--line)}.head span:last-child{color:var(--slate);letter-spacing:.08em}.intro{font-size:21px;max-width:77ch;line-height:1.45;margin-top:18px}
+.metrics{display:grid;grid-template-columns:1fr 1.15fr 1fr;margin:28px 0 37px;padding:21px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.metrics>div{display:flex;gap:13px;align-items:center}.metrics>div+div{border-left:1px solid var(--line);padding-left:29px}.metrics .big{font-size:42px;color:var(--teal);white-space:nowrap}.metrics span:last-child{font-size:15px;line-height:1.25}
+.graph svg{width:100%;height:auto;display:block}.graph{margin-top:14px}.headline{font:400 32px/1.18 Fraunces,Georgia,serif;letter-spacing:-.03em;margin:0 0 12px}.chapter{margin-top:36px}.small{color:var(--slate);font-size:15px;line-height:1.45}.desc{margin:12px 0 5px}.case{background:var(--mint);border-left:4px solid var(--teal);margin-top:25px;padding:20px 24px;line-height:1.5}.case strong{color:#094e43}.case p{max-width:none}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin-top:26px}.split p{margin-top:8px}.split>div{border-top:1px solid var(--line);padding-top:18px}.cap{margin-bottom:9px}.tip{color:var(--rust)}.full p{max-width:none}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:13px;color:var(--slate);font-size:11px;letter-spacing:.08em}
+.toggle{background:#ecf0eb;border-radius:30px;padding:4px;gap:0}.toggle button{font:600 14px Arial,sans-serif;background:transparent;border:none;padding:10px 17px;color:var(--ink);border-radius:24px}.toggle button[aria-pressed=true]{background:var(--teal);color:white}
+.dashboard{margin-top:26px;padding:25px 26px;background:#f6f6ef;border:1px solid #e1e3d9;border-radius:14px}
+.dashboard .spread,.forecast-read{flex-wrap:wrap}.dashboard .headline{margin:4px 0}.dashgrid{display:grid;grid-template-columns:1fr 1.55fr;gap:40px;margin-top:26px}.count{font-size:62px;color:var(--teal);padding:4px 0}
+.bar{display:flex;height:16px;overflow:hidden;border-radius:4px;margin:17px 0}.key{margin:7px 0;gap:8px;font-size:15px}.key i{width:10px;height:10px;display:inline-block;border-radius:50%;margin-right:6px}.key b{font-variant-numeric:tabular-nums}
+.barrow{margin-bottom:9px}.barrow .key{font-size:14px;margin:0 0 2px}.track{background:#e1e6df;border-radius:3px;height:8px;overflow:hidden}.track i{background:var(--teal);display:block;height:100%;border-radius:3px}
+.dashboard .small{margin-top:19px}.forecast-read{display:flex;gap:22px;background:#f3f4ed;padding:19px;border-radius:12px;align-items:center;justify-content:space-between;margin:10px 0}
+.forecast-read select{padding:9px 12px;background:white;border:1px solid #7d948a;color:var(--ink);border-radius:6px}.forecast-read span{display:block;font-weight:700;font-variant-numeric:tabular-nums}.forecast-read label{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}th{color:var(--slate);font-size:14px}details{margin-top:18px}summary{font-weight:700;color:var(--teal);padding:4px 0}.scroll{overflow-x:auto}
+.print{display:none}.source{font-size:14px;line-height:1.45;margin-top:26px;color:var(--slate);max-width:none}.alert-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin:21px 0}.alert-grid>div{border-top:1px solid var(--line);padding:18px 0 0}.alert-grid h3{margin-bottom:6px}.mobile-steps{display:none}
+@media(max-width:780px){
+body{font-size:16px}header{padding:14px 7px;flex-wrap:wrap}nav{gap:16px;font-size:14px}.sheet{padding:25px 20px;border-radius:13px}.head{margin-bottom:22px;align-items:start}.head,.tag,footer,.cap{font-size:10px;letter-spacing:.08em}.head span:last-child,footer span:last-child{text-align:right}.intro{font-size:18px}.metrics{gap:6px;margin:20px 0;padding:17px 0}.metrics>div{display:block}.metrics>div+div{padding-left:10px}.metrics .big{font-size:31px;display:block}.metrics span:last-child{font-size:13px;display:block;margin-top:7px}.split,.dashgrid,.alert-grid{grid-template-columns:1fr;gap:18px}.dashboard{padding:16px}.headline{font-size:27px}.case{padding:17px}.forecast-read{display:grid;grid-template-columns:1fr 1fr;gap:15px}.forecast-read .small{font-size:13px}.graph{overflow-x:auto}.graph svg{width:710px;max-width:none}.mobile-steps{display:block;margin-top:15px;font-size:13px;color:var(--slate)}.dashboard .toggle button{font-size:13px;padding:9px}.scroll table{min-width:580px}.chapter{margin-top:22px}h1{font-size:43px}footer{font-size:9px}}
+@media(max-width:390px){.forecast-read{grid-template-columns:1fr}.metrics .big{font-size:26px}.metrics span:last-child{font-size:12px}.barrow .key,.key{font-size:13px}.toggle{flex-wrap:wrap}nav{flex-wrap:wrap}.head,.tag{letter-spacing:.02em}}
+.lab{background:#153e36;color:var(--paper);padding:22px 25px;border-radius:12px;margin:20px 0 26px}
+.lab .cap{color:#b0dfce}.lab p{max-width:85ch;font-size:15px;color:#dfede8}.lab h3{font-size:21px;margin-bottom:6px}
+.lab .spread{flex-wrap:wrap}.lab select{font-size:16px;font-weight:700;padding:8px 12px;color:var(--ink);border:0;background:var(--paper);border-radius:6px}
+.labgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:18px 0}
+.labgrid>div{border-top:1px solid #507a70;padding-top:11px}
+.labgrid span{display:block;color:#c3e4d7;font-size:14px}.labgrid strong{display:block;font-size:19px;margin-top:2px;color:#fff}
+.labgrid strong[data-pass=false]{color:#ffd8ac}
+.scoregrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:16px 0;margin-top:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.scoregrid strong{color:var(--teal);font-family:Georgia,serif;display:block;font-size:34px;font-weight:400}
+.scoregrid span{color:var(--slate);font-size:15px}.forecast-read{gap:15px}.forecast-read span{font-size:15px}.forecast-read div{min-width:0}
+@media(max-width:780px){.scoregrid{grid-template-columns:1fr 1fr}.lab{padding:18px}.labgrid{gap:12px}.labgrid strong{font-size:17px}.forecast-read span{font-size:14px}.graph svg{width:720px}nav{flex-wrap:wrap}.toggle{flex-wrap:wrap}.barrow .key{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:letter;margin:0}
+@media print{
+body{font:15.2px/1.44 'DM Sans',Arial,sans-serif;background:var(--paper);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+main{margin:0;width:816px}.sheet{padding:44px 53px 75px;margin:0;min-height:1056px;height:auto;width:816px;border-radius:0;break-after:page;box-shadow:none}.sheet:last-child{break-after:auto}
+.web,header,details,.mobile-steps{display:none!important}.print{display:block}h1{font-size:61px}h2{font-size:42px}.headline{font-size:28px;margin-bottom:7px}.head,.tag,.cap,footer{font-size:10.7px}.head{margin-bottom:26px}.intro{font-size:17px;margin-top:11px}.tag{margin:0 0 9px}.metrics{padding:13px 0;margin:19px 0 24px}.metrics .big{font-size:34px}.metrics span:last-child{font-size:13px}.metrics>div+div{padding-left:19px}.chapter{margin-top:22px}.small{font-size:13px}.graph{margin:12px 0 0;overflow:visible}.graph svg{width:100%}.case{margin-top:19px;padding:14px 18px;font-size:14.5px;line-height:1.42}footer{position:absolute;left:53px;right:53px;bottom:32px;margin:0;padding-top:10px;font-size:10px}.alert-grid,.split{margin-top:21px;gap:27px}.split>div,.alert-grid>div{padding-top:12px}.alert-grid{margin-bottom:8px}h3{font-size:17px}.source{font-size:12.5px;margin-top:17px}.desc{margin:8px 0 4px}.cap{margin-bottom:7px}
+}
+</style>
+</head>
+<body>
+<header>
+<a href="#reviews" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#096256"/><path d="M10 16H27V22A8.5 8.5 0 0 1 10 22Z M27 18C35 17 34 25 26 25 M15 12L16 9 M21 12L22 9" stroke="#fffdf8" stroke-linecap="round" stroke-width="2" fill="none"/></svg>Ghazale Soleimani</a>
+<nav aria-label="Case study"><a href="#reviews">Reviews</a><a href="#pipeline">Pipeline</a><a href="#forecast">Forecast</a><a href="#labels">AI review</a></nav>
+</header>
+<main>
+<section class="sheet" id="reviews">
+<div class="head"><span>Ghazale Soleimani</span><span>Business analytics &nbsp; / &nbsp; Purdue University</span></div>
+<div class="tag">Cloud analytics &nbsp; / &nbsp; Individual course project &nbsp; / &nbsp; Fall 2026</div>
+<h1>Uncle Joe’s Coffee</h1>
+<p class="intro">At one store, eight one-star reviews arrived in 24 minutes and 22 seconds. Across the simulated chain, 71% of reviews were positive. I built a Google Cloud pipeline to catch local problems that a chain average could hide.</p>
+<div class="metrics">
+<div><span class="big">65</span><span>stores across<br>3 sales systems</span></div>
+<div><span class="big">377</span><span>days of sales<br>reconciled</span></div>
+<div><span class="big">673</span><span>reviews labeled<br>by Gemini</span></div>
+</div>
+<div class="tag">Sylvania, Ohio &nbsp; / &nbsp; December 3, 2026 &nbsp; / &nbsp; Eastern time</div>
+<h2 class="headline">When should the manager investigate?</h2>
+<p>Every 15 minutes, my SQL query checked the previous hour for two or more distinct one-star reviews at the same store. In an earlier check, no store had more than one in a rolling hour. Ratings triggered the alert. Gemini helped me interpret the comments.</p>
+<p class="mobile-steps">Scroll across the timeline to see when the alert opened.</p>
+<figure class="graph" aria-label="Reconstructed review timeline" tabindex="0">@@timeline@@</figure>
+<div class="lab web">
+<div class="spread"><div><div class="cap">Replay two saved checks</div><h3><label for="threshold">How many one-star ratings should trigger a review?</label></h3></div>
+<select id="threshold" aria-label="Minimum number of one-star ratings"><option value="2">2 · Original rule</option><option value="3">3 ratings</option><option value="4">4 ratings</option><option value="5">5 ratings</option><option value="6">6 ratings</option><option value="7">7 ratings</option><option value="8">8 ratings</option><option value="9">9 ratings</option></select>
+</div>
+<div aria-live="polite"><div class="labgrid"><div><span id="early-time"></span><strong id="early"></strong></div><div><span id="late-time"></span><strong id="late"></strong></div></div>
+<p id="scenario"></p></div>
+<p style="margin-top:10px">These counts come from saved timestamps. Cloud Monitoring opened the incident at 2:44 pm. The two checks cannot establish when a manager received the email.</p>
+</div>
+<noscript><style>#dashboard,.lab,.forecast-read,details{display:none!important}.print{display:block}</style></noscript>
+<div class="web dashboard" id="dashboard">
+<div class="spread"><div><div class="cap">Customer feedback</div><h3>What did customers mention?</h3></div>
+<div role="group" aria-label="Review sample" class="toggle"><button type="button" id="all" aria-pressed="true">Chain</button><button type="button" id="burst" aria-pressed="false">Sylvania incident</button></div></div>
+<div class="dashgrid" aria-live="polite">
+<div><div class="cap">Sentiment</div><div class="big count" id="n"></div><div id="subtitle" class="small" style="margin-top:2px"></div><div id="segment" class="bar"></div><div id="legend"></div></div>
+<div><div class="cap">Main topic &nbsp; / &nbsp; Count and share</div><div id="topics"></div></div></div>
+<p class="small" id="reading"></p></div>
+<div class="print"><figure class="graph">@@compare@@</figure></div>
+<details class="web"><summary>Compare both groups side by side</summary><div class="graph" tabindex="0" id="compare-live"></div></details>
+<div class="case"><p><strong>What I would do first.</strong> Six of eight comments focused on wait time or drink quality. I would ask the shift lead to check the order queue and drink preparation, then read all eight comments. If available, I’d compare ticket times and remakes with the same shift last week before recommending a staffing change.</p></div>
+<footer><span>Uncle Joe’s Coffee &nbsp; / &nbsp; Ghazale Soleimani</span><span>01 &nbsp; / &nbsp; Customer experience</span></footer>
+</section>
+<section class="sheet" id="pipeline">
+<div class="head"><span>Ghazale Soleimani</span><span>Uncle Joe’s Coffee &nbsp; / &nbsp; Cloud analytics</span></div>
+<div class="tag">Data engineering &nbsp; / &nbsp; Google Cloud</div>
+<h2>Three sales systems, one report</h2>
+<p class="intro">The stores used three point-of-sale systems with different formats. I standardized the files in BigQuery, kept the raw records for comparison and brought historical and live sales into a common view.</p>
+<div class="web chapter"><div class="cap">November 8, 2026 &nbsp; / &nbsp; Order totals in USD</div><h3 class="headline">Why did JoePOS record nearly twice the sales of Wabash?</h3>
+<p>JoePOS recorded 173,315 orders and Wabash recorded 87,865. All three systems averaged $10.24 per order to the nearest cent. Order volume explains almost the entire gap. Before comparing store performance, I would check how many stores and trading days each system covered.</p>
+<p class="mobile-steps">Scroll across to see the dollar amounts.</p><figure class="graph" tabindex="0">@@sales@@</figure>
+<details><summary>Show the order totals as a table</summary><div class="scroll"><table><thead><tr><th>System</th><th>Orders</th><th>Order sales</th><th>Sales per order</th></tr></thead><tbody>@@posrows@@</tbody></table></div><p class="small">Sales per order equals summed order totals divided by the number of orders. The snapshot uses order records, separate from the item-level forecast below.</p></details></div>
+<p class="mobile-steps">Scroll across the diagram to trace each data source.</p>
+<figure class="graph" tabindex="0">@@architecture@@</figure>
+<div class="split">
+<div><div class="cap">Daily reconciliation</div><h3>Did cleaning change sales?</h3>
+<p>I compared daily order counts and sales totals with the raw files for each system. Both measures matched across all 377 audited days. Keeping orders separate from line items prevented multi-item receipts from inflating the order count.</p></div>
+<div><div class="cap">Store reporting</div><h3>Which stores need a closer look?</h3>
+<p>I compared the last three days of sales with each store’s own historical average. That gives a smaller store a meaningful baseline. A change can still reflect a promotion, an unusual shift or a missing file, so I would check the feed before interpreting demand.</p></div>
+</div>
+<div class="case web"><p><strong>One cross-check.</strong> I compared the combined sales view with the deduplicated live feed for November 16. Each showed 1,829 lines and $10,677.77 in sales. The store report also returned 65 distinct stores, with no missing city or state values.</p></div>
+<div class="chapter"><div class="tag">November 30, 2026 &nbsp; / &nbsp; Eastern time</div><h3 class="headline">Two sales alerts, two different responses</h3></div>
+<div class="alert-grid">
+<div><h3>4:23 pm &nbsp; / &nbsp; Iced coffee spike</h3><p>Six iced coffees sold against a baseline of 1.6, about 3.8 times the usual count. I would check for a promotion or a rush before changing the next supply order.</p></div>
+<div><h3>5:12 pm &nbsp; / &nbsp; Sales feed stopped</h3><p>A classroom interruption triggered the quiet-feed alert. I would check whether registers still recorded orders and restore the feed before using the report for staffing decisions.</p></div>
+</div>
+<footer><span>Purdue University &nbsp; / &nbsp; Fall 2026</span><span>02 &nbsp; / &nbsp; Pipeline and monitoring</span></footer>
+</section>
+<section class="sheet" id="forecast">
+<div class="head"><span>Ghazale Soleimani</span><span>Uncle Joe’s Coffee &nbsp; / &nbsp; Cloud analytics</span></div>
+<div class="tag">Model evaluation &nbsp; / &nbsp; BigQuery ML</div>
+<h2>How close was the sales forecast?</h2>
+<p class="intro">I compared the November 30 forecast with daily sales through December 10. Actual sales fell inside the 80% prediction interval on 10 of 11 completed days. The three remaining days had no actuals in this snapshot.</p>
+<p class="mobile-steps">Scroll across the chart or choose a day below for exact values.</p>
+<figure class="graph" tabindex="0">@@forecast@@</figure>
+<div class="web forecast-read">
+<div><label for="day" class="small">Explore a date</label><select id="day"></select></div>
+<div class="small">Forecast<span id="forecast-value"></span></div>
+<div class="small">80% range<span id="interval"></span></div>
+<div class="small" aria-live="polite">Actual<span id="actual"></span></div>
+<div class="small" aria-live="polite">Interval check<span id="result"></span></div>
+<div class="small" aria-live="polite">Actual vs. forecast<span id="gap"></span></div></div>
+<details class="web"><summary>View all 14 days in dollars</summary>
+<div class="scroll"><table><thead><tr><th>Date, 2026</th><th>Forecast</th><th>Lower</th><th>Upper</th><th>Actual</th></tr></thead><tbody id="day-table"></tbody></table></div></details>
+<p class="desc">December 7 missed the point forecast by <strong>$618.04</strong> but fell only <strong>$19.23 below the range</strong>. December 6 stayed inside the range even though it had the largest percentage error, 6.08% of actual sales.</p>
+<div class="web case"><p><strong>Planning for a week or a shift?</strong> Actual sales exceeded the forecast by $@@net@@ across the 11 days. Daily misses totaled $@@sumabs@@ in absolute terms because shortfalls and surpluses offset each other. I would check store-level order volume before changing a shift schedule.</p></div>
+<details class="web"><summary>Inspect the forecast metrics and timing</summary><p class="desc">Across 11 observed dates the mean absolute error was $@@mae@@ and the mean absolute percentage error was @@mape@@. The model was created during November 30. Counting only December 1–10 leaves 9 of 10 days in range, $@@nextmae@@ mean absolute error and @@nextmape@@ mean absolute percentage error. The three missing sales values never count as zero.</p></details>
+<div class="chapter" id="labels"><div class="tag">Human evaluation &nbsp; / &nbsp; Vertex AI</div><h3 class="headline">What changed when I revised the prompt?</h3>
+<p>I labeled 50 reviews by hand and compared my choices with two Gemini prompts. When customers mentioned several issues without a clear priority, I clarified that even a brief observation about service counted as a specific topic.</p></div>
+<div class="split">
+<div><div class="cap">Sentiment agreement</div><h3>50 of 50 in both runs</h3><p>Both prompts matched my positive, mixed or negative labels on this sample.</p></div>
+<div><div class="cap">Main topic agreement</div><h3>46 of 50 to 48 of 50</h3><p>Agreement rose from 92% to 96% on the same reviews. I later flagged both remaining differences as likely errors in my own labels.</p></div>
+</div>
+<div class="scoregrid web" aria-label="Comparison of topic agreement for 50 reviews">
+<div><strong>46</strong><span>Both prompts matched</span></div><div><strong>2</strong><span>New matches</span></div><div><strong>0</strong><span>Lost matches</span></div><div><strong>2</strong><span>Neither matched</span></div></div>
+<p class="web desc small">The 50 review IDs contained 48 distinct texts. Counting each text once gives @@ustart@@ matches with the first prompt and @@ugains@@ with the revision. Both prompts saw the same examples, so this comparison measures agreement on this sample only.</p>
+<div class="case"><p><strong>Next check.</strong> Each week I would independently label ten fresh reviews, including comments about more than one issue. I would prioritize complaints the model classified as positive, since a manager might otherwise miss them.</p></div>
+<p class="source">Source material includes my BigQuery results, Cloud Monitoring records, manual review workbook and December 11 project brief. The dashboard uses saved aggregates from the classroom simulation. The actions described here are recommendations.</p>
+<footer><span>Purdue University &nbsp; / &nbsp; Fall 2026</span><span>03 &nbsp; / &nbsp; Forecast and evaluation</span></footer>
+</section>
+</main>
+<script>
+const rows=@@reviews@@,days=@@days@@;
+const id=x=>document.getElementById(x);
+const windows=@@windows@@;
+function replay(){
+ const min=Number(id('threshold').value);
+ windows.forEach((sample,i)=>{
+   const key=i===0?'early':'late',pass=sample.count>=min;
+   const parts=sample.time.split(':');
+   id(key+'-time').textContent=(Number(parts[0])-12)+':'+parts[1]+' pm ET · '+sample.count+' ratings';
+   id(key).textContent=pass?'Qualifies':'Below threshold';
+   id(key).setAttribute('data-pass',String(pass));
+ });
+ id('scenario').textContent=min<=windows[0].count?'Both checks qualify. They describe one ongoing problem at the store.':min<=windows[1].count?'The first check no longer qualifies. The second qualifies 15 minutes later.':'Neither saved check qualifies. This threshold would miss all eight ratings in this example.';
+}
+id('threshold').value='2';id('threshold').onchange=replay;replay();
+function show(incident){
+  const key=incident?'incident_count':'chain_count';
+  const sentiments=rows.filter(r=>r.dimension==='sentiment'),topics=rows.filter(r=>r.dimension==='topic');
+  const n=sentiments.reduce((a,r)=>a+Number(r[key]),0),colors=['#096256','#d9a552','#b34c27'];
+  id('all').setAttribute('aria-pressed',!incident);id('burst').setAttribute('aria-pressed',incident);
+  id('n').textContent=n; id('subtitle').textContent=incident?'one-star reviews on December 3':'reviews in the final snapshot';
+  id('segment').innerHTML=sentiments.map((r,i)=>'<i style="width:'+100*r[key]/n+'%;background:'+colors[i]+'"></i>').join('');
+  const count=r=>r[key]+' ('+(r[key]*100/n).toFixed(1)+'%)';
+  id('legend').innerHTML=sentiments.map((r,i)=>'<div class="key"><span><i style="background:'+colors[i]+'"></i>'+r.label+'</span><b>'+count(r)+'</b></div>').join('');
+  id('topics').innerHTML=topics.map(r=>'<div class="barrow"><div class="key"><span>'+r.label+'</span><b>'+count(r)+'</b></div><div class="track"><i style="width:'+250*r[key]/n+'%;background:'+(incident?'#b34c27':'#096256')+'"></i></div></div>').join('');
+  id('reading').textContent=(incident?'The incident includes just eight one-star reviews. It cannot measure overall store satisfaction.':'The chain view includes reviews of every rating. A topic can appear in praise or a complaint.')+' Topic bars use a common 0–40% scale.';
+}
+id('all').onclick=()=>show(false);id('burst').onclick=()=>show(true);show(false);
+id('compare-live').innerHTML=document.querySelector('.print .graph').innerHTML;
+const usd=x=>x===''?'Unavailable':Number(x).toLocaleString('en-US',{style:'currency',currency:'USD'});
+days.forEach((r,i)=>{
+ const label=new Date(r.day+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+ id('day').add(new Option(label,i));
+ const tr=id('day-table').insertRow();
+ [label,...[r.forecast_usd,r.lower_80_usd,r.upper_80_usd,r.actual_usd].map(usd)].forEach(v=>tr.insertCell().textContent=v);
+});
+function readDay(){
+ const r=days[id('day').value],a=+r.actual_usd,lo=+r.lower_80_usd,hi=+r.upper_80_usd;
+ id('forecast-value').textContent=usd(r.forecast_usd);id('interval').textContent=usd(lo)+' – '+usd(hi);id('actual').textContent=usd(r.actual_usd);
+ const delta=Math.round(a*100)-Math.round(+r.forecast_usd*100);
+ id('gap').textContent=r.actual_usd===''?'Unavailable':delta===0?'Exact match':usd(Math.abs(delta)/100)+(delta>0?' above':' below');
+ id('result').textContent=r.actual_usd===''?'Forecast only':a<lo?usd(lo-a)+' below':a>hi?usd(a-hi)+' above':'Inside range';
+}
+id('day').value='7';id('day').onchange=readDay;readDay();
+</script>
+</body></html>

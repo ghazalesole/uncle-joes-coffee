@@ -1,0 +1,10 @@
+dimension,label,chain_count,incident_count
+sentiment,Positive,478,0
+sentiment,Mixed,92,0
+sentiment,Negative,103,8
+topic,Drink quality,155,3
+topic,Wait time,137,3
+topic,Staff interactions,135,2
+topic,Cleanliness and comfort,127,0
+topic,Price and value,110,0
+topic,Order accuracy,9,0
